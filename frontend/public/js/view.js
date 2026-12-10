@@ -25,6 +25,10 @@ function renderBody(text) {
   return body;
 }
 
+function assistantAvatar() {
+  return h("span", { class: "msg__avatar", "aria-hidden": "true" });
+}
+
 export function mountChat(root, { config, store, controller }) {
   // ---- static skeleton ----
   const stageItems = STAGES.map((s, i) =>
@@ -37,7 +41,7 @@ export function mountChat(root, { config, store, controller }) {
     "New chat");
   const header = h("header", { class: "chat__header" },
     h("div", { class: "brand" },
-      h("span", { class: "brand__mark", "aria-hidden": "true" }, "S"),
+      h("img", { class: "brand__mark", src: "brand-icon.png", alt: "" }),
       h("div", {},
         h("h1", { class: "brand__title" }, "Shellsort AI Assistant"),
         h("p", { class: "brand__sub" }, "Explore Shellsort’s services and plan your next project"))),
@@ -99,18 +103,21 @@ export function mountChat(root, { config, store, controller }) {
     const needsRebuild = state.messages.length !== renderedCount || state.status === "sending" || log.dataset.sending === "1";
     if (needsRebuild) {
       const nodes = [];
-      nodes.push(h("article", { class: "msg msg--assistant" }, h("span", { class: "sr-only" }, "Assistant: "), renderBody(config.welcome)));
+      nodes.push(h("article", { class: "msg msg--assistant" },
+        assistantAvatar(), h("span", { class: "sr-only" }, "Assistant: "), renderBody(config.welcome)));
       if (state.messages.length === 0) {
         nodes.push(h("div", { class: "starters", role: "group", "aria-label": "Suggested questions" },
           config.starters.map((text) => h("button", { type: "button", class: "chip", onclick: () => controller.send(text) }, text))));
       }
       for (const m of state.messages) {
         nodes.push(h("article", { class: `msg msg--${m.role}` },
+          m.role === "assistant" ? assistantAvatar() : null,
           h("span", { class: "sr-only" }, m.role === "user" ? "You: " : "Assistant: "), renderBody(m.text)));
       }
       if (state.status === "sending") {
         nodes.push(h("div", { class: "msg msg--assistant typing", role: "status", "aria-label": "Assistant is typing" },
-          h("span", { class: "dot" }), h("span", { class: "dot" }), h("span", { class: "dot" })));
+          assistantAvatar(),
+          h("div", { class: "typing__dots" }, h("span", { class: "dot" }), h("span", { class: "dot" }), h("span", { class: "dot" }))));
       }
       log.replaceChildren(...nodes);
       log.dataset.sending = state.status === "sending" ? "1" : "0";
