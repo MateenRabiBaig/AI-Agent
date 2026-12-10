@@ -1,0 +1,9 @@
+{
+  "name": "shellsort-chat-ui",
+  "private": true,
+  "type": "module",
+  "description": "Framework-free chat UI. No build step and no dependencies.",
+  "scripts": {
+    "test": "node --test tests/unit/*.test.mjs"
+  }
+}

@@ -1,0 +1,19 @@
+# Keep secrets, tests and local state out of the image.
+**/.env
+**/.venv
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+backend/data/*.db
+backend/data/*.db-wal
+backend/data/*.db-shm
+backend/tests
+backend/evals
+frontend/tests
+frontend/node_modules
+.git
+.github
+docs
+README.md
+shots
+backups

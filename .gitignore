@@ -1,0 +1,22 @@
+# secrets
+.env
+*.env
+!.env.example
+!backend/.env.example
+
+# python / node
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+
+# local data: the database holds personal data (leads), never commit it
+backend/data/*.db
+backend/data/*.db-wal
+backend/data/*.db-shm
+backups/
+shots/
+
+# local documentation
+/docs/

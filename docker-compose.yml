@@ -1,0 +1,21 @@
+# One-command local/demo run:   docker compose up --build
+# Put your keys in backend/.env first (copy backend/.env.example).
+services:
+  assistant:
+    build: .
+    image: shellsort-assistant:local
+    env_file: ./backend/.env
+    environment:
+      DATABASE_PATH: /var/lib/shellsort/app.db
+      ENABLE_DOCS: "false"
+      # DEMO ONLY: turns on the sample estimator (placeholder prices). Use "false" for anything customer-facing.
+      ESTIMATOR_ENABLED: "true"
+    ports:
+      - "127.0.0.1:8000:8000"     # localhost only. Use "8000:8000" to reach it from your phone on the same Wi-Fi.
+    volumes:
+      - shellsort-data:/var/lib/shellsort
+    restart: unless-stopped
+    stop_grace_period: 30s
+
+volumes:
+  shellsort-data:

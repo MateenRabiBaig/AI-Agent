@@ -1,0 +1,71 @@
+# SAMPLE DATA ONLY. These numbers are placeholders for demonstration.
+# They are NOT Shellsort Technologies' prices. Replace with an approved rate card
+# and set `sample: false` (and update the disclaimer) before any real customer use.
+sample: true
+currency: INR
+disclaimer: >-
+  SAMPLE ESTIMATE: illustrative figures generated from placeholder assumptions for
+  demonstration. This is not a quotation, offer or commitment by Shellsort Technologies.
+  Actual pricing and timelines are provided only by the company after reviewing your requirements.
+
+# Blended team cost per week of effort (sample).
+weekly_rate:
+  min: 40000
+  max: 60000
+
+# Multiplies a service's base effort. "standard" is required (used as the default).
+complexity:
+  simple:
+    multiplier: 0.7
+    description: a few screens or pages, standard flows, no unusual requirements
+  standard:
+    multiplier: 1.0
+    description: a typical business application with several modules and some custom logic
+  complex:
+    multiplier: 1.6
+    description: many modules, custom workflows, heavy data or demanding performance needs
+
+# Estimable services. Keys must match the knowledge-base document ids of category "service".
+services:
+  web-software-development:
+    name: Web and Software Development
+    base_weeks: {min: 4, max: 8}
+  mobile-application-development:
+    name: Mobile Application Development
+    base_weeks: {min: 6, max: 10}
+  digital-solutions:
+    name: Digital Solutions
+    base_weeks: {min: 8, max: 14}
+
+# Optional add-ons, each adds effort on top (not multiplied by complexity).
+features:
+  user_accounts:
+    label: User accounts and login
+    weeks: {min: 1, max: 2}
+  admin_panel:
+    label: Admin panel
+    weeks: {min: 1.5, max: 3}
+  payments:
+    label: Online payments
+    weeks: {min: 1, max: 2}
+  integrations:
+    label: Third-party integrations
+    weeks: {min: 1.5, max: 3}
+  notifications:
+    label: Email or push notifications
+    weeks: {min: 0.5, max: 1}
+  reporting:
+    label: Reports and dashboards
+    weeks: {min: 1, max: 2.5}
+  multilingual:
+    label: Multiple languages
+    weeks: {min: 1, max: 2}
+
+# Services this sample estimator deliberately does not cover.
+not_estimable:
+  embedded-systems-engineering:
+    name: Embedded Systems Engineering
+    reason: Hardware and firmware projects depend on feasibility and design choices that cannot be sized from a few inputs.
+  vlsi-semiconductor-engineering:
+    name: VLSI Design and Semiconductor Engineering
+    reason: Semiconductor projects depend on technical scope that cannot be sized from a few inputs.
