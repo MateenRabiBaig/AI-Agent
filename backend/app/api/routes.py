@@ -48,7 +48,12 @@ async def chat(req: ChatRequest, container: Container = Depends(get_container)) 
         raise HTTPException(
             status_code=503, detail="The AI service is busy or unavailable. Please try again shortly.",
         ) from exc
-        return ChatResponse(session_id=result.session_id, reply=result.reply, tools_used=result.tools_used, actions=[ActionOut(tool=a.tool, ok=a.ok) for a in result.actions])
+    return ChatResponse(
+        session_id=result.session_id,
+        reply=result.reply,
+        tools_used=result.tools_used,
+        actions=[ActionOut(tool=action.tool, ok=action.ok) for action in result.actions],
+    )
 
 
 @router.get("/api/admin/leads", dependencies=[Depends(require_admin)])
